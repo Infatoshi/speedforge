@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speedforge"
+version = "0.0.1"
+description = "Fast, differentiable Crazyflie first-principles drone sim (JAX/Pallas), validated vs crazyflow."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = ["jax>=0.7.0", "numpy>=2.0.0"]
+
+[project.optional-dependencies]
+gpu = ["jax[cuda12]"]
+validate = ["crazyflow"]   # for tests/ comparison vs the reference sim
+
+[tool.setuptools.packages.find]
+include = ["speedforge*"]
