@@ -60,3 +60,16 @@ a generalizing reach-and-hover policy and sustains ~70 G env-steps/s.
 JAX 0.10+ with CUDA 12/13. Pallas backend uses the Triton lowering (`pl.triton.CompilerParams`);
 on Blackwell sm_120 the Mosaic GPU backend is too restrictive (no in-kernel slice). CUDA reference:
 `nvcc -O3 -arch=sm_120 --use_fast_math`.
+
+## License & attribution
+
+speedforge is released under the MIT License (see `LICENSE`).
+
+It is an independent reimplementation of the first-principles physics step and Mellinger control
+math from **[crazyflow](https://github.com/learnsyslab/crazyflow)** by Martin Schuck, Marcel Rath,
+and the learnsyslab group (also MIT-licensed). Physical constants and the dynamics/controller
+equations follow crazyflow and its `drone-models` / `drone-controllers` packages, and every result
+here is validated bit-faithful against crazyflow's own simulator. All credit for the original model,
+parameter identification, and sim-to-real validation belongs to that project; speedforge only
+re-expresses the hot path for throughput and adds CUDA/Pallas backends. This repo is not affiliated
+with or endorsed by the crazyflow authors.
